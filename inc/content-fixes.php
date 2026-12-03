@@ -9,6 +9,9 @@ defined( 'ABSPATH' ) || exit;
 
 function svv_content_fixes() {
 	return array(
+		// Dec 2026: /google-check/ stond nog als 404 in de LiteSpeed-cache van vóór de uitrol.
+		// Een nieuwe correctie leegt de cache één keer (zie hieronder).
+		'2026-12-google-check-cache' => function () {},
 		// Profielsite (nov 2026): overal vijftien jaar ervaring in plaats van twintig.
 		'2026-11-ervaring-15' => function () {
 			$page = get_page_by_path( 'sea-specialist-google-ads' );
