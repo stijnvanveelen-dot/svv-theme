@@ -20,7 +20,7 @@ add_action( 'init', function () {
 } );
 
 /**
- * Formulier-HTML. $type: aanvraag | bakkie | nieuwsbrief | cv
+ * Formulier-HTML. $type: aanvraag | bakkie | nieuwsbrief | cv | gbpcheck
  */
 function svv_form( $type = 'aanvraag', $args = array() ) {
 	$args = wp_parse_args( $args, array(
@@ -36,6 +36,8 @@ function svv_form( $type = 'aanvraag', $args = array() ) {
 			$ok = 'Je bent aangemeld. De eerste mail komt zodra er nieuwe testresultaten zijn.';
 		} elseif ( 'cv' === $type ) {
 			$ok = 'Dank je. Je ontvangt mijn CV persoonlijk per mail, meestal binnen een werkdag.';
+		} elseif ( 'gbpcheck' === $type ) {
+			$ok = 'Je aanvraag is binnen. Binnen twee werkdagen krijg je de uitkomst per mail, daarna bel ik je even om hem door te nemen.';
 		} elseif ( 'bakkie' === $type ) {
 			$ok = 'Top. Binnen een werkdag hoor je welke toegang nodig is voor de scan, plus een paar tijden om hem te bespreken.';
 		} else {
@@ -66,6 +68,17 @@ function svv_form( $type = 'aanvraag', $args = array() ) {
 			<label class="svv-sr" for="<?php echo esc_attr( $uid ); ?>-mail">Je e-mailadres</label>
 			<input id="<?php echo esc_attr( $uid ); ?>-mail" class="svv-input svv-input--pill" type="email" name="svv_email" required placeholder="je e-mailadres" autocomplete="email">
 			<button class="svv-btn" type="submit"><?php echo esc_html( $args['button'] ); ?></button>
+		<?php elseif ( 'gbpcheck' === $type ) : ?>
+			<label for="<?php echo esc_attr( $uid ); ?>-org">Bedrijfsnaam</label>
+			<input id="<?php echo esc_attr( $uid ); ?>-org" class="svv-input" type="text" name="svv_org" required autocomplete="organization" placeholder="Garage De Vries">
+			<label for="<?php echo esc_attr( $uid ); ?>-city">Plaats</label>
+			<input id="<?php echo esc_attr( $uid ); ?>-city" class="svv-input" type="text" name="svv_city" required autocomplete="address-level2" placeholder="Lelystad">
+			<label for="<?php echo esc_attr( $uid ); ?>-mail">E-mailadres</label>
+			<input id="<?php echo esc_attr( $uid ); ?>-mail" class="svv-input" type="email" name="svv_email" required autocomplete="email" placeholder="naam@bedrijf.nl">
+			<label for="<?php echo esc_attr( $uid ); ?>-tel">Telefoon <span class="svv-soft">(voor de uitleg)</span></label>
+			<input id="<?php echo esc_attr( $uid ); ?>-tel" class="svv-input" type="tel" name="svv_phone" autocomplete="tel" placeholder="06 12345678">
+			<button class="svv-btn svv-btn--lg" type="submit">Check mijn profiel</button>
+			<p class="svv-form__note">Na de check bel ik je om de uitkomst door te nemen, of we doen het bij een bakkie. <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">Privacy</a></p>
 		<?php elseif ( 'cv' === $type ) : ?>
 			<label for="<?php echo esc_attr( $uid ); ?>-name">Naam</label>
 			<input id="<?php echo esc_attr( $uid ); ?>-name" class="svv-input" type="text" name="svv_name" required autocomplete="name">
@@ -143,7 +156,7 @@ function svv_handle_lead() {
 	set_transient( $ip_key, $count + 1, HOUR_IN_SECONDS );
 
 	$type    = sanitize_key( wp_unslash( $_POST['svv_type'] ?? 'aanvraag' ) );
-	$type    = in_array( $type, array( 'aanvraag', 'bakkie', 'nieuwsbrief', 'cv' ), true ) ? $type : 'aanvraag';
+	$type    = in_array( $type, array( 'aanvraag', 'bakkie', 'nieuwsbrief', 'cv', 'gbpcheck' ), true ) ? $type : 'aanvraag';
 	$email   = sanitize_email( wp_unslash( $_POST['svv_email'] ?? '' ) );
 	$message = sanitize_textarea_field( wp_unslash( $_POST['svv_message'] ?? '' ) );
 	$page    = esc_url_raw( wp_unslash( $_POST['svv_page'] ?? '' ) );
@@ -164,6 +177,15 @@ function svv_handle_lead() {
 		}
 		$message = "CV-aanvraag\nNaam: {$name}\nOrganisatie: {$org}\nToestemming contact: ja";
 	}
+	$city = sanitize_text_field( wp_unslash( $_POST['svv_city'] ?? '' ) );
+	if ( 'gbpcheck' === $type ) {
+		if ( '' === $org || '' === $city ) {
+			wp_safe_redirect( $back );
+			exit;
+		}
+		$name    = '';
+		$message = "Google Bedrijfsprofiel-check\nBedrijf: {$org}\nPlaats: {$city}" . ( $phone ? "\nTelefoon: {$phone}" : '' ) . "\nBeloofd: uitkomst binnen twee werkdagen (" . svv_workdays_from_now( 2 ) . ')';
+	}
 	if ( 'bakkie' === $type ) {
 		$message = trim( 'Voorkeur: ' . ( $where ?: 'onbekend' ) . ( $phone ? "\nTelefoon: {$phone}" : '' ) . "\n\n" . $message );
 	}
@@ -181,7 +203,7 @@ function svv_handle_lead() {
 	$lead_id = wp_insert_post( array(
 		'post_type'    => 'svv_lead',
 		'post_status'  => 'private',
-		'post_title'   => ( 'cv' === $type ? 'CV-aanvraag' : ucfirst( $type ) ) . ' — ' . ( $name ? $name . ', ' : '' ) . $email,
+		'post_title'   => 'gbpcheck' === $type ? 'Google-check — ' . $org . ', ' . $city : ( 'cv' === $type ? 'CV-aanvraag' : ucfirst( $type ) ) . ' — ' . ( $name ? $name . ', ' : '' ) . $email,
 		'post_content' => $message,
 		'meta_input'   => array(
 			'svv_type'  => $type,
@@ -191,19 +213,28 @@ function svv_handle_lead() {
 			'svv_where' => $where,
 			'svv_name'  => $name,
 			'svv_org'   => $org,
+			'svv_city'  => $city,
+			'svv_status' => 'open',
 		),
 	) );
 
 	$subject = '[stijnvanveelen.nl] ' . ( 'cv' === $type ? 'CV-aanvraag' : ucfirst( $type ) ) . ' van ' . ( $name ? $name . ' (' . $org . ')' : $email );
+	if ( 'gbpcheck' === $type ) {
+		$subject = '[stijnvanveelen.nl] Google-check: ' . $org . ' (' . $city . ') – uitkomst uiterlijk ' . svv_workdays_from_now( 2 );
+	}
 	$body    = "Type: {$type}\nE-mail: {$email}\nPagina: {$page}\n\n{$message}";
+	if ( $lead_id && ! is_wp_error( $lead_id ) ) {
+		$body .= "\n\nIn wp-admin: " . admin_url( 'edit.php?post_type=svv_lead' ) . "\nAfgehandeld? Zet hem daar op afgehandeld, anders komt hij terug in de dagelijkse herinnering.";
+	}
 	wp_mail( get_option( 'admin_email' ), $subject, $body, array( 'Reply-To: ' . $email ) );
 
 	/**
 	 * Hook voor CRM-koppeling (Bigin).
 	 */
-	do_action( 'svv_lead_created', $lead_id, compact( 'type', 'email', 'message', 'page', 'phone', 'where', 'name', 'org' ) );
+	do_action( 'svv_lead_created', $lead_id, compact( 'type', 'email', 'message', 'page', 'phone', 'where', 'name', 'org', 'city' ) );
 
-	wp_safe_redirect( add_query_arg( array( 'verzonden' => $type, 'lid' => (int) $lead_id ), remove_query_arg( array( 'verzonden', 'lid' ), $back ) ) . '#' . ( 'aanvraag' === $type ? 'vraag' : $type ) );
+	$anchor = array( 'aanvraag' => 'vraag', 'gbpcheck' => 'check' );
+	wp_safe_redirect( add_query_arg( array( 'verzonden' => $type, 'lid' => (int) $lead_id ), remove_query_arg( array( 'verzonden', 'lid' ), $back ) ) . '#' . ( $anchor[ $type ] ?? $type ) );
 	exit;
 }
 add_action( 'admin_post_svv_lead', 'svv_handle_lead' );

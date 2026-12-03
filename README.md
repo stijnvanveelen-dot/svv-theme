@@ -16,7 +16,10 @@ Eigen WordPress-thema voor stijnvanveelen.nl — profielsite (Growth Marketing M
 
 ## Formulieren
 `inc/forms.php`: aanvraag (chat), bakkie (kennismaken: digitaal of aan tafel, e-mail, optioneel telefoon), nieuwsbrief (Ads-testlab) en cv (naam, e-mail, organisatie, verplichte toestemming; het CV wordt nooit automatisch verstuurd) → mail aan beheerder + privé-bericht "Aanvragen" in wp-admin.
-Hook `svv_lead_created` voor de Bigin-koppeling. Honeypot + nonce + max. 5 per uur per IP.
+Hook `svv_lead_created` voor de Bigin-koppeling.
+
+### Google Bedrijfsprofiel-check (dec 2026)
+`/google-check/` (`page-google-check.php`, `inc/google-check.php`): landingspagina voor de Google Ads-campagne. Formulier `gbpcheck` (bedrijf, plaats, e-mail, telefoon) → Aanvragen in wp-admin met status Open, mail aan de beheerder met de deadline (2 werkdagen) en een bevestigingsmail aan de aanvrager. In de lijst Aanvragen: kolom Status en knop **Afgehandeld**. Elke werkdag 08:00 een herinnering met alle open Google-checks (te laat gemarkeerd). Honeypot + nonce + max. 5 per uur per IP.
 
 ## Meetpunten (dataLayer)
 - `svv_chip` (svv_question) — klik op vraagknop

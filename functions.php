@@ -239,6 +239,7 @@ require get_template_directory() . '/inc/bot.php';
 require get_template_directory() . '/inc/legacy.php';
 require get_template_directory() . '/inc/brevo.php';
 require get_template_directory() . '/inc/landing.php';
+require get_template_directory() . '/inc/google-check.php';
 require get_template_directory() . '/inc/nieuws.php';
 require get_template_directory() . '/inc/nieuws-import.php';
 require get_template_directory() . '/inc/seo.php';
