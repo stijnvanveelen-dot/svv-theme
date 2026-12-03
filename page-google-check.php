@@ -68,7 +68,7 @@ $faqs = array(
 
 <section class="svv-section svv-section--stone" id="over">
 	<div class="svv-container svv-gbp-about">
-		<span class="svv-gbp-about__img"><img src="<?php echo esc_url( $img . 'stijn-portret.webp' ); ?>" alt="Stijn van Veelen" width="330" height="319" loading="lazy"></span>
+		<span class="svv-gbp-about__img"><span class="svv-gbp-about__circle" aria-hidden="true"></span><span class="svv-gbp-about__mask"><img src="<?php echo esc_url( $img . 'stijn-portret.webp' ); ?>" alt="Stijn van Veelen" width="330" height="319" loading="lazy"></span></span>
 		<div>
 			<h2 class="svv-h2">Over mij.</h2>
 			<p class="svv-lead">Vijftien jaar digital marketing, sales en commerciële leiding. Mijn eigen platforms, zoals <?php echo svv_platform_links(); // phpcs:ignore WordPress.Security.EscapeOutput ?>, zijn mijn proeftuin: wat daar in Google werkt, pas ik toe bij klanten.</p>

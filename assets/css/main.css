@@ -327,10 +327,12 @@ h1,h2,h3,p{margin:0}
 .svv-gbp-result__note{font-size:12px;color:var(--soft);margin-top:12px}
 .svv-gbp-about{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .svv-gbp-about>div{flex:999 1 420px;min-width:0}
-.svv-gbp-about__img{flex:0 0 260px;width:260px;height:260px;border-radius:50%;background:var(--blue);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.svv-gbp-about__img img{width:290px;max-width:none}
+.svv-gbp-about__img{flex:0 0 260px;width:260px;height:310px;position:relative}
+.svv-gbp-about__circle{position:absolute;left:0;bottom:0;width:260px;height:260px;border-radius:50%;background:var(--blue)}
+.svv-gbp-about__mask{position:absolute;left:0;bottom:0;width:260px;height:310px;border-radius:0 0 130px 130px;overflow:hidden}
+.svv-gbp-about__mask img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:296px;max-width:none}
 .svv-gbp-faq{max-width:808px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .svv-gbp-faq__item{width:100%;background:var(--mist);border-radius:20px;padding:20px 24px}
 .svv-gbp-faq__item strong{font-size:17px;font-weight:500}.svv-gbp-faq__item p{color:var(--soft);margin-top:6px}
 .svv-gbp-faq .svv-btn{margin-top:22px}
-@media (max-width:700px){.svv-gbp-hero__dot{display:none}.svv-gbp-about__img{flex-basis:200px;width:200px;height:200px}}
+@media (max-width:700px){.svv-gbp-hero__dot{display:none}.svv-gbp-hero__in{padding-top:16px;padding-bottom:64px;gap:40px}.svv-gbp-hero__text{padding-top:0;gap:18px}}
