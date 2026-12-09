@@ -4,6 +4,7 @@ Behandelde onderwerpen (nieuwste boven). De dagelijkse nieuwscheck vult dit aan 
 
 | Datum | Platform | Onderwerp | Bestand / status |
 |---|---|---|---|
+| 2026-12-09 | ChatGPT Ads | Gesponsorde Business Agent in Ads Manager: Start chat-knop, alleen bij Conversie-optimalisatie via "Enable agent chats", geen transcripties, Business Hub-agents synchroniseren niet, uitrol komende weken, geen landen genoemd (helpartikel OpenAI, bijgewerkt ca. 7 dec 2026) | 2026-12-09-chatgpt-ads-gesponsorde-business-agent.md, concept |
 | 2026-12-08 | ChatGPT Ads | GA4-koppeling met Ads Manager in beta: alleen-lezen geaggregeerde GA4-rapporten, toegang via accountmanager, geen landen genoemd (helpartikel OpenAI, bijgewerkt begin dec 2026) | 2026-12-08-chatgpt-ads-ga4-koppeling-beta.md, concept |
 | 2026-12-07 | Google Ads | Performance Max: beeldextractie standaard aan voor nieuwe campagnes sinds 4 dec 2026, ook als dynamische afbeeldingen op accountniveau uit staan (Ads Developer Blog 21 okt 2026) | 2026-12-07-pmax-beeldextractie-standaard-aan.md, concept |
 | 2026-12-04 | Meta Ads | Appcampagnes: 28-dagen optimalisatievenster voor in-app aankoopwaarde naast 7 dagen, Android live, iOS in test (aankondiging 2 dec 2026) | 2026-12-04-meta-app-waarde-optimalisatie-28-dagen.md, concept |
