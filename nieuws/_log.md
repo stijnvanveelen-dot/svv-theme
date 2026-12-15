@@ -4,6 +4,7 @@ Behandelde onderwerpen (nieuwste boven). De dagelijkse nieuwscheck vult dit aan 
 
 | Datum | Platform | Onderwerp | Bestand / status |
 |---|---|---|---|
+| 2026-12-15 | Google Ads | Klikfraude bij zorgverzekeraars (De Telegraaf 15 dec 2026, cijfers ClickPatrol) en hoe je het beperkt: kolom Ongeldige klikken, tegoed, locatie, zoektermen, IP-uitsluiting, formuliervalidatie, onderzoek binnen 60 dagen (Google Ads Help) | 2026-12-15-klikfraude-google-ads-herkennen-en-beperken.md, concept |
 | 2026-12-15 | ChatGPT Ads | Productfeeds: import via CSV/TXT, hosted URL of SFTP; producten verlopen na 2 weken (advies: hosted URL/SFTP); feedproducten tijdens bèta alleen in ads; geen landen genoemd (helpartikel OpenAI, bijgewerkt dec 2026) | 2026-12-15-chatgpt-ads-productfeed-importeren-en-verlopen.md, concept |
 | 2026-12-09 | ChatGPT Ads | Gesponsorde Business Agent in Ads Manager: Start chat-knop, alleen bij Conversie-optimalisatie via "Enable agent chats", geen transcripties, Business Hub-agents synchroniseren niet, uitrol komende weken, geen landen genoemd (helpartikel OpenAI, bijgewerkt ca. 7 dec 2026) | 2026-12-09-chatgpt-ads-gesponsorde-business-agent.md, concept |
 | 2026-12-08 | ChatGPT Ads | GA4-koppeling met Ads Manager in beta: alleen-lezen geaggregeerde GA4-rapporten, toegang via accountmanager, geen landen genoemd (helpartikel OpenAI, bijgewerkt begin dec 2026) | 2026-12-08-chatgpt-ads-ga4-koppeling-beta.md, concept |
